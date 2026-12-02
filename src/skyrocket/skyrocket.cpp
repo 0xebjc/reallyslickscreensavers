@@ -997,7 +997,9 @@ void setDefaults(){
 	dStardensity = 20;
 	dFlare = 20;
 	dMoonglow = 15;
-	dSound = 100;
+	// Off unless the user turns it up: a screen saver that starts making noise
+	// on an idle machine is a surprise nobody asked for.
+	dSound = 0;
 	dMoon = 1;
 	dClouds = 1;
 	dEarth = 1;
