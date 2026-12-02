@@ -197,7 +197,7 @@ TEST(SkyrocketHarness, SaverBodyWasActuallyCompiled) {
     EXPECT_EQ(dSmoke, 10);
     EXPECT_EQ(dWind, 20);
     EXPECT_EQ(dStardensity, 20);
-    EXPECT_EQ(dSound, 100);
+    EXPECT_EQ(dSound, 0);  // silent until the user asks for sound
 }
 
 TEST(SkyrocketHarness, DefaultsSitInsideTheDeclaredRanges) {
