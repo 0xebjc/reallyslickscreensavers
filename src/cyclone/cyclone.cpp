@@ -556,7 +556,7 @@ void initSaver(HWND hwnd){
 
 	glMatrixMode(GL_PROJECTION);
 	glLoadIdentity();
-	s.aspectRatio = float(rect.right) / float(rect.bottom);
+	s.aspectRatio = rssaver::aspectRatio(rect.right, rect.bottom);
 	gluPerspective(80.0, s.aspectRatio, 50, 3000);
 	if(!rsRandi(500)){  // Easter egg view
 		glRotatef(90, 1, 0, 0);
