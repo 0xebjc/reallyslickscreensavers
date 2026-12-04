@@ -249,18 +249,18 @@ TEST(SaverSettings, ClampIntToRangeSendsNegativesToTheLowBound) {
 }
 
 TEST(SaverSettings, AspectRatioIsWidthOverHeight) {
-    EXPECT_FLOAT_EQ(rssaver::aspectRatio(1920, 1080), 1920.0f / 1080.0f);
-    EXPECT_FLOAT_EQ(rssaver::aspectRatio(152, 112), 152.0f / 112.0f);  // the preview monitor
-    EXPECT_FLOAT_EQ(rssaver::aspectRatio(1080, 1920), 0.5625f);
+    EXPECT_FLOAT_EQ(rssaver::windowAspectRatio(1920, 1080), 1920.0f / 1080.0f);
+    EXPECT_FLOAT_EQ(rssaver::windowAspectRatio(152, 112), 152.0f / 112.0f);  // the preview monitor
+    EXPECT_FLOAT_EQ(rssaver::windowAspectRatio(1080, 1920), 0.5625f);
 }
 
 TEST(SaverSettings, AspectRatioCountsAnEmptyWindowAsOnePixel) {
     // A client rectangle can be zero in either direction. The plain division
     // gave the projection infinity, zero or NaN.
-    EXPECT_FLOAT_EQ(rssaver::aspectRatio(640, 0), 640.0f);
-    EXPECT_FLOAT_EQ(rssaver::aspectRatio(0, 480), 1.0f / 480.0f);
-    EXPECT_FLOAT_EQ(rssaver::aspectRatio(0, 0), 1.0f);
-    EXPECT_FLOAT_EQ(rssaver::aspectRatio(-5, -5), 1.0f);
+    EXPECT_FLOAT_EQ(rssaver::windowAspectRatio(640, 0), 640.0f);
+    EXPECT_FLOAT_EQ(rssaver::windowAspectRatio(0, 480), 1.0f / 480.0f);
+    EXPECT_FLOAT_EQ(rssaver::windowAspectRatio(0, 0), 1.0f);
+    EXPECT_FLOAT_EQ(rssaver::windowAspectRatio(-5, -5), 1.0f);
 }
 
 TEST(SaverSettings, TableCoversEverySaversSettingCount) {

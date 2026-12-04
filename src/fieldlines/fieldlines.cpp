@@ -338,7 +338,7 @@ void initSaver(HWND hwnd){
 	glViewport(rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top);
 
 	// calculate boundaries
-	const float windowAspect = rssaver::aspectRatio(rect.right - rect.left, rect.bottom - rect.top);
+	const float windowAspect = rssaver::windowAspectRatio(rect.right - rect.left, rect.bottom - rect.top);
 	if(windowAspect > 1.0f){
 		high = deep = 160.0f;
 		wide = high * windowAspect;
@@ -354,7 +354,7 @@ void initSaver(HWND hwnd){
 
 	glMatrixMode(GL_PROJECTION);
 	glLoadIdentity();
-	aspectRatio = rssaver::aspectRatio(rect.right, rect.bottom);
+	aspectRatio = rssaver::windowAspectRatio(rect.right, rect.bottom);
 	gluPerspective(60.0, aspectRatio, 1.0, deep * 10);
 	glMatrixMode(GL_MODELVIEW);
 	glLoadIdentity();
