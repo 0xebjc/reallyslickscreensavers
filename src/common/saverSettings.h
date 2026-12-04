@@ -65,7 +65,7 @@ constexpr unsigned int kDefaultFrameRateLimit = 30;
 // report zero for either - a preview host that has not been sized yet, or a
 // minimised one - and the plain division then hands the projection infinity
 // or NaN. Each dimension counts as at least one pixel.
-constexpr float aspectRatio(int width, int height) {
+constexpr float windowAspectRatio(int width, int height) {
     return float(width < 1 ? 1 : width) / float(height < 1 ? 1 : height);
 }
 
