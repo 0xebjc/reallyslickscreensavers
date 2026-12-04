@@ -38,6 +38,7 @@
 #include "cycloneSettings.h"
 #include "cycloneState.h"
 #include "../common/saverRegistry.h"
+#include "../common/saverSettings.h"
 
 
 class cyclone;
